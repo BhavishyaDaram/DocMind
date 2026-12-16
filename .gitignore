@@ -11,7 +11,11 @@ venv/
 
 # Local database and vector stores
 chroma_db/
-vector\ store/
+chroma_db*/
+chroma_eval/
+uploads/
+.pytest_cache/
+.ruff_cache/
 
 # macOS
 .DS_Store
