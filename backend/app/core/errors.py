@@ -1,4 +1,3 @@
-"""Application errors. Each maps to an HTTP status and a stable machine-readable code."""
 
 
 class AppError(Exception):

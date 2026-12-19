@@ -1,4 +1,3 @@
-"""Application settings, read from environment variables (or a .env file)."""
 from functools import lru_cache
 from typing import Literal
 
@@ -16,14 +15,14 @@ class Settings(BaseSettings):
     database_url: str = "sqlite:///./storage/docmind.db"
     chroma_dir: str = "./storage/chroma"
     upload_dir: str = "./storage/uploads"
-    warmup_on_startup: bool = False  # load models at boot instead of on the first request
-    auto_create_tables: bool = False  # use `alembic upgrade head`; True is for quick local runs/tests
+    warmup_on_startup: bool = False
+    auto_create_tables: bool = False
 
     # Uploads
     max_upload_mb: int = 25
     max_files_per_request: int = 5
 
-    # CORS: comma-separated list of allowed origins
+    # Comma-separated list of allowed CORS origins
     cors_origins: str = "http://localhost:5173"
 
     # Models
@@ -48,7 +47,7 @@ class Settings(BaseSettings):
 
     @property
     def cors_origin_list(self) -> list[str]:
-        return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+        return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
 
     @property
     def max_upload_bytes(self) -> int:

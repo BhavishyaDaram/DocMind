@@ -1,8 +1,3 @@
-# Version ranges, not exact pins: this file was written in an offline environment, so exact
-# versions could not be verified. After your first successful install run:
-#   pip freeze > requirements.lock.txt
-# and commit that file for fully reproducible builds. PyTorch is installed separately
-# (CPU build) in the Dockerfile; locally `pip install torch` is pulled in by sentence-transformers.
 fastapi>=0.115,<1
 uvicorn[standard]>=0.30,<1
 python-multipart>=0.0.9
