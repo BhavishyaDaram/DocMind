@@ -1,0 +1,55 @@
+# Run everything locally:  cp .env.example .env  (add GEMINI_API_KEY)  then  docker compose up --build
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-docmind}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      POSTGRES_DB: ${POSTGRES_DB:-docmind}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-docmind} -d $${POSTGRES_DB:-docmind}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  backend:
+    build: ./backend
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-docmind}:${POSTGRES_PASSWORD:-change-me}@db:5432/${POSTGRES_DB:-docmind}
+      CHROMA_DIR: /app/storage/chroma
+      UPLOAD_DIR: /app/storage/uploads
+      EVAL_DATASET_DIR: /evaluation/dataset
+      CORS_ORIGINS: http://localhost:5173
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      - storage:/app/storage          # ChromaDB index + uploaded PDFs
+      - hf_cache:/models              # downloaded Hugging Face models
+      - ./evaluation:/evaluation:ro   # benchmark dataset for the Evaluation page
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:8000
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+volumes:
+  pgdata:
+  storage:
+  hf_cache:
