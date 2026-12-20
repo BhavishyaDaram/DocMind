@@ -7,13 +7,15 @@ def reciprocal_rank_fusion(
 ) -> list[RetrievedChunk]:
     scores: dict[str, float] = {}
     first_seen: dict[str, RetrievedChunk] = {}
-    order: dict[str, int] = {}
+    insertion_order: dict[str, int] = {}
+
     for results in ranked_lists:
         for rank, item in enumerate(results, start=1):
-            cid = item.chunk.id
-            scores[cid] = scores.get(cid, 0.0) + 1.0 / (k + rank)
-            first_seen.setdefault(cid, item)
-            order.setdefault(cid, len(order))
-    ranked = sorted(scores, key=lambda cid: (-scores[cid], order[cid]))
-    fused = [RetrievedChunk(first_seen[cid].chunk, scores[cid]) for cid in ranked]
+            chunk_id = item.chunk.id
+            scores[chunk_id] = scores.get(chunk_id, 0.0) + 1.0 / (k + rank)
+            first_seen.setdefault(chunk_id, item)
+            insertion_order.setdefault(chunk_id, len(insertion_order))
+
+    ranked_ids = sorted(scores, key=lambda chunk_id: (-scores[chunk_id], insertion_order[chunk_id]))
+    fused = [RetrievedChunk(first_seen[chunk_id].chunk, scores[chunk_id]) for chunk_id in ranked_ids]
     return fused[:top_n] if top_n is not None else fused

@@ -26,7 +26,7 @@ def load_pdf_pages(path: str | Path) -> list[tuple[int, str]]:
         raise PdfLoadError(f"The file is not a readable PDF: {exc}") from exc
     if not pages:
         raise PdfLoadError(
-            "No extractable text found. Scanned PDFs need OCR, which DocMind does not do."
+            "No extractable text was found in this PDF. Scanned or image-only PDFs require OCR, which isn't supported yet."
         )
     return pages
 
