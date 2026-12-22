@@ -22,3 +22,25 @@ uploads/
 
 # Generated files
 *.log
+
+# Frontend
+node_modules/
+dist/
+.vite/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# System files
+.DS_Store
+
+# Local storage
+backend/storage/
