@@ -1,196 +1,196 @@
 # DocMind
 
-**Chat with your documents.** DocuMind is a Retrieval-Augmented Generation (RAG) app that lets you upload PDFs and ask questions about them. Answers are generated only from the retrieved passages of your documents, and the supporting chunks are shown next to every answer so you can verify them.
+DocMind is a document question-answering application built on Retrieval-Augmented Generation (RAG). Upload PDFs, ask questions in plain language, and verify every claim against the exact page and passage it came from.
 
-Built with LangChain, ChromaDB, HuggingFace sentence-transformer embeddings, Google Gemini and Streamlit.
+## Problem and Solution
 
----
+Standard LLM chat interfaces often mix document facts with general model memory, making it hard to verify whether an answer actually came from your files.
+
+DocMind addresses this by keeping retrieval and verification central to the workflow:
+
+- **Page-scoped indexing:** PDFs are extracted page by page and chunked within page boundaries so every indexed passage maps to a specific file and page number.
+- **Hybrid retrieval with reranking:** Combines semantic vector search (ChromaDB + MiniLM embeddings) with Okapi BM25 keyword search using Reciprocal Rank Fusion (RRF), followed by optional cross-encoder reranking.
+- **Verified citations & strict refusal:** Prompts instruct Gemini to ground answers solely in the retrieved excerpts and cite them inline as `[n]`. Unmatched citation indices are filtered out, and questions without supporting context receive a clear refusal instead of a guess.
+- **Side-by-side evidence:** Clicking any page citation in an answer scrolls directly to the corresponding source excerpt in the Evidence panel.
 
 ## Features
 
-- **Grounded answers.** The LLM is instructed to answer strictly from retrieved context, and to say *"I could not find the answer in the document."* when the context does not contain it.
-- **Live PDF ingestion.** Upload a PDF from the UI and it is chunked, embedded and added to the vector store immediately, with no restart needed.
-- **Source transparency.** Every answer comes with the retrieved chunks, including the source file name and page.
-- **Diverse retrieval.** Uses Maximal Marginal Relevance (MMR) so the retrieved chunks are relevant *and* not redundant.
-- **Local vector store.** ChromaDB persists to disk, so your index survives restarts.
-- **Clean chat UI.** Streaming-style answers, suggested questions, conversation export to Markdown, and a toggle to show or hide sources.
+- **Document Library:** Multi-file PDF upload with SHA-256 content-hash deduplication, upload size/type validation, processing status tracking, and deletion across disk, SQL, and ChromaDB.
+- **Flexible Retrieval Modes:** Switch per query between `vector`, `bm25`, `hybrid` (RRF), and `hybrid_rerank` (RRF + cross-encoder), and filter searches to specific documents.
+- **Interactive Q&A Workspace:** Markdown-formatted answers with clickable page citation pills, copyable responses, query history, and an Evidence panel showing retrieved excerpts and scores.
+- **Evaluation Harness:** Built-in benchmarking API, UI page, and CLI scripts to measure `Hit@1`, `Hit@k`, `MRR`, passage recall, refusal accuracy, and RAGAS metrics across modes and chunk sizes.
+- **Dark & Light Themes:** Responsive React + TypeScript interface styled with Tailwind CSS.
 
----
-
-## How it works
+## Architecture
 
 ```mermaid
 flowchart LR
-    A[PDF upload] --> B[PyPDFLoader]
-    B --> C[RecursiveCharacterTextSplitter<br/>1000 chars / 150 overlap]
-    C --> D[HuggingFace embeddings<br/>all-MiniLM-L6-v2]
-    D --> E[(ChromaDB)]
+  UI[React + TypeScript UI] -->|REST API| API[FastAPI]
+  API --> Services[Service Layer]
+  Services --> DB[(PostgreSQL / SQLite<br/>Metadata, Query Logs, Eval Runs)]
+  Services --> Pipeline[RAG Pipeline]
+  Pipeline --> Chroma[(ChromaDB<br/>Vector Index)]
+  Pipeline --> Disk[(Local PDF Storage)]
+  Pipeline --> LLM[Gemini LLM]
 
-    Q[User question] --> R[MMR retriever<br/>k=4, fetch_k=10]
-    E --> R
-    R --> P[Prompt with retrieved context]
-    P --> L[Gemini]
-    L --> ANS[Answer + source chunks]
+  subgraph Retrieval
+    Vector[Vector Search] --> RRF[Reciprocal Rank Fusion]
+    BM25[BM25 Keyword Search] --> RRF
+    RRF --> Rerank[Cross-Encoder Reranker]
+  end
+
+  Pipeline --> Retrieval
 ```
 
-1. **Ingest.** A PDF is loaded page by page, split into overlapping chunks, embedded, and stored in Chroma. Each chunk keeps its source file name as metadata.
-2. **Retrieve.** The question is embedded and the retriever fetches 10 candidate chunks, then picks the 4 most relevant and diverse ones using MMR.
-3. **Generate.** The chunks are inserted into a strict prompt and sent to Gemini at `temperature=0`.
-4. **Display.** The UI shows the answer and, optionally, the chunks it was based on.
+### Data Flow
 
----
+1. **Ingestion (`POST /api/documents`):** Validates `.pdf` headers and size limits, deduplicates by SHA-256 hash, extracts text per page via `pypdf`, splits text into page-bounded chunks, generates embeddings, and stores vectors in ChromaDB with `doc_id`, `source`, and `page_number` metadata.
+2. **Question Answering (`POST /api/query`):** Retrieves candidate passages using the chosen retrieval mode, passes numbered excerpts `[n] (filename, p.X)` to Gemini at `temperature=0`, maps valid `[n]` citations back to source pages, logs the query, and returns the answer alongside all retrieved passages.
 
-## Tech stack
+## Tech Stack
 
-| Layer | Technology |
-| --- | --- |
-| UI | Streamlit |
-| Orchestration | LangChain |
-| Embeddings | `sentence-transformers/all-MiniLM-L6-v2` (HuggingFace) |
-| Vector store | ChromaDB (local, persistent) |
-| Retrieval | MMR (`k=4`, `fetch_k=10`, `lambda_mult=0.5`) |
-| LLM | Google Gemini via `langchain-google-genai` |
-| PDF parsing | PyPDF |
+- **Backend:** Python 3.11+, FastAPI, SQLAlchemy 2, Alembic, PostgreSQL (`psycopg`), SQLite (local quick start), `pypdf`
+- **Retrieval & AI:** ChromaDB, `sentence-transformers` (`all-MiniLM-L6-v2`, `ms-marco-MiniLM-L-6-v2`), LangChain (`langchain-huggingface`, `langchain-google-genai`), custom pure-Python BM25 & RRF
+- **Evaluation:** Custom retrieval metrics + RAGAS (`evaluation/`)
+- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS
+- **Infrastructure:** Docker, Docker Compose, Nginx
 
----
+## Project Structure
 
-## Project structure
-
-```
+```text
 DocMind/
-├── app.py               # Streamlit UI
-├── rag_core.py          # RAG pipeline: ingestion, retrieval, generation
-├── create_database.py   # One-off script to build the initial Chroma index
-├── config.toml          # Streamlit configuration
-├── requirements.txt     # Python dependencies
-├── document loaders/    # Sample documents and loader experiments
-├── retrievers/          # Retriever experiments
-└── .gitignore
+├── backend/
+│   ├── app/
+│   │   ├── api/          # FastAPI routers (health, documents, query, evaluation)
+│   │   ├── core/         # Settings, error types, logging setup
+│   │   ├── database/     # SQLAlchemy engine & session management
+│   │   ├── evaluation/   # Dataset loader, retrieval metrics, benchmark runner, RAGAS wrapper
+│   │   ├── models/       # ORM models (Document, QueryLog, EvalRun)
+│   │   ├── rag/          # PDF loader, chunker, BM25, RRF, vector store, reranker, LLM, pipeline
+│   │   ├── schemas/      # Pydantic request/response contracts
+│   │   └── services/     # Business logic & startup index reconciliation
+│   ├── migrations/       # Alembic database migrations
+│   ├── tests/            # Offline pytest test suite
+│   ├── Dockerfile
+│   └── requirements.txt
+├── frontend/
+│   ├── src/
+│   │   ├── components/   # Layout, UploadZone, DocumentTable, ChatMessage, EvidencePanel, etc.
+│   │   ├── lib/          # API client, formatters, theme hook, types
+│   │   └── pages/        # Overview, Library, Ask, Evaluation
+│   ├── Dockerfile
+│   └── package.json
+├── evaluation/
+│   ├── dataset/          # Smoke-test PDF corpus & qa_set.jsonl
+│   ├── reports/          # Saved benchmark outputs
+│   └── scripts/          # CLI runners for benchmarks, comparisons, and RAGAS
+├── docker-compose.yml
+├── DEPLOYMENT_GUIDE.md
+└── .env.example
 ```
 
-`chroma_db/` and `.env` are created locally and are not committed.
-
----
-
-## Getting started
+## Getting Started
 
 ### Prerequisites
 
-- Python 3.10 or newer
-- A Google Gemini API key ([get one here](https://aistudio.google.com/app/apikey))
+- Python 3.11+
+- Node.js 20+
+- A Google Gemini API key (`GEMINI_API_KEY`)
 
-### 1. Clone the repository
+### Option 1: Local Development (without Docker)
 
-```bash
-git clone https://github.com/BhavishyaDaram/DocMind.git
-cd DocMind
-```
-
-### 2. Create a virtual environment
+#### 1. Start the Backend
 
 ```bash
+cd backend
 python -m venv .venv
-source .venv/bin/activate        # macOS / Linux
-# .venv\Scripts\activate         # Windows
+source .venv/bin/activate        # On Windows: .venv\Scripts\activate
+pip install -r requirements-dev.txt
+
+cp ../.env.example .env
+# Edit backend/.env and set GEMINI_API_KEY.
+# For local development without PostgreSQL, keep:
+# DATABASE_URL=sqlite:///./storage/docmind.db
+
+alembic upgrade head
+uvicorn app.main:app --reload
 ```
 
-### 3. Install dependencies
+The API will be available at `http://localhost:8000` (interactive OpenAPI docs at `http://localhost:8000/docs`).
+
+> Note: On the first query using semantic retrieval or reranking, `sentence-transformers` downloads the Hugging Face embedding and cross-encoder models locally. Subsequent requests reuse the cached models.
+
+#### 2. Start the Frontend
+
+In a separate terminal:
 
 ```bash
-pip install -r requirements.txt
+cd frontend
+cp .env.example .env
+npm install
+npm run dev
 ```
 
-`rag_core.py` also imports a few LangChain integration packages. If `requirements.txt` does not list them yet, install them explicitly:
+Open `http://localhost:5173` in your browser.
+
+### Option 2: Docker Compose (with PostgreSQL)
 
 ```bash
-pip install langchain-huggingface langchain-google-genai langchain-text-splitters
+cp .env.example .env
+# Edit .env to set GEMINI_API_KEY and POSTGRES_PASSWORD
+
+docker compose up --build
 ```
 
-### 4. Configure environment variables
+- **Frontend:** `http://localhost:5173`
+- **Backend API & Docs:** `http://localhost:8000/docs`
 
-Create a `.env` file in the project root:
+## Running Tests
 
-```env
-GEMINI_API_KEY=your_gemini_api_key_here
-
-# Optional: avoids HuggingFace rate limits when downloading the embedding model
-HUGGINGFACEHUB_ACCESS_TOKEN=your_hf_token_here
-```
-
-### 5. Build the vector database
-
-Put a PDF in the `document loaders/` folder (the script currently reads `document loaders/deeplearning.pdf`), then run:
+The backend test suite uses an in-memory vector store, SQLite, hashed bag-of-words embeddings, and an extractive test LLM so it runs quickly and completely offline:
 
 ```bash
-python create_database.py
+cd backend
+python -m pytest
 ```
 
-This creates the `chroma_db/` folder. The app expects it to exist at startup.
-
-### 6. Run the app
+Frontend type-checking and production build verification:
 
 ```bash
-streamlit run app.py
+cd frontend
+npm run build
 ```
 
-Open the local URL Streamlit prints (usually `http://localhost:8501`).
+## API Overview
 
----
+| Endpoint | Description |
+|---|---|
+| `GET /health` | Liveness probe |
+| `GET /health/ready` | Readiness check (database connectivity & LLM configuration) |
+| `GET /api/meta` | Retrieval modes, defaults, and upload constraints |
+| `POST /api/documents` | Upload PDFs (`files` multipart field) with per-file status results |
+| `GET /api/documents` | List uploaded documents and indexing status |
+| `GET /api/documents/{id}` | Retrieve metadata for a single document |
+| `DELETE /api/documents/{id}` | Delete a document, its stored PDF, and its vector entries |
+| `POST /api/query` | Ask a question with optional `document_ids`, `mode`, `top_k`, and `session_id` |
+| `GET /api/query/history` | Fetch recent query logs |
+| `GET /api/evaluation/dataset` | Inspect the configured evaluation dataset and validation status |
+| `POST /api/evaluation/runs` | Launch an asynchronous benchmark run (`202 Accepted`) |
+| `GET /api/evaluation/runs` | List benchmark runs |
+| `GET /api/evaluation/runs/{id}` | Poll status and results for a specific run |
 
-## Usage
+All error responses follow a consistent envelope: `{"error": {"code": "...", "message": "..."}}`.
 
-1. **Add a document.** Drop a PDF into the upload box and click *Add*. It is indexed and searchable straight away.
-2. **Ask a question.** Type in the chat box or click one of the suggested questions.
-3. **Check the sources.** Expand *source chunks used* under an answer to see exactly which passages the answer came from.
-4. **Export.** Use the sidebar to download the conversation as Markdown, or clear it and start over.
+## Evaluation
 
----
+See [`evaluation/README.md`](evaluation/README.md) and [`evaluation/dataset/README.md`](evaluation/dataset/README.md) for details on running retrieval benchmarks (`Hit@1`, `Hit@k`, `MRR`, passage recall, refusal accuracy) and RAGAS evaluations, as well as instructions for building a benchmark from your own documents.
 
-## Configuration
+## Deployment
 
-Key settings live at the top of `rag_core.py`:
+See [`DEPLOYMENT_GUIDE.md`](DEPLOYMENT_GUIDE.md) for instructions on deploying the frontend to Vercel, the FastAPI backend to Render, and PostgreSQL to a managed host.
 
-| Setting | Default | Purpose |
-| --- | --- | --- |
-| `EMBEDDING_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Embedding model for chunks and queries |
-| `GEMINI_MODEL` | `gemini-3.6-flash` | Gemini model used for generation |
-| `chunk_size` / `chunk_overlap` | `1000` / `150` | Chunking of uploaded PDFs |
-| `k` / `fetch_k` | `4` / `10` | Chunks returned / candidates considered by MMR |
-| `temperature` | `0` | Deterministic, grounded answers |
+## Current Limitations
 
-If you change the embedding model, rebuild `chroma_db/` so stored vectors and query vectors come from the same model.
-
----
-
-## Troubleshooting
-
-| Symptom | Likely cause and fix |
-| --- | --- |
-| UI shows *Pipeline offline* | `rag_core.py` failed to import. Read the error shown in the app. Usually a missing package (see step 3) or a missing `.env`. |
-| `GEMINI_API_KEY is missing` | Add the key to `.env` in the project root and restart the app. |
-| `Chroma database not found` | Run `python create_database.py` first. |
-| First run is slow | The embedding model is downloaded the first time. Later runs use the cache. |
-| "I could not find the answer in the document" | The answer is not in the indexed documents, or the question needs rewording. Try a more specific question. |
-
----
-
-## Limitations
-
-- Only PDF uploads are supported in the UI.
-- Documents added through the UI are stored in the same Chroma collection, so all questions search across every indexed document.
-- There is no per-question conversation memory. Each question is answered independently from retrieved context.
-
-## Roadmap
-
-- [ ] Support DOCX, TXT and web pages
-- [ ] Per-document filtering at query time
-- [ ] Conversational memory and follow-up questions
-- [ ] Reranking for higher retrieval precision
-- [ ] Docker setup and one-click deploy
-
----
-
-## Author
-
-**Bhavishya Daram** · [GitHub](https://github.com/BhavishyaDaram)
-
+- **Scanned PDFs:** Only PDFs with selectable text are supported; OCR is not implemented.
+- **Response Streaming:** Answers are returned once generation completes rather than streamed token by token.
+- **Authentication:** No user accounts or multi-tenant isolation; queries support an optional anonymous `session_id`.

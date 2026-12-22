@@ -1,0 +1,2201 @@
+{
+  "meta": {
+    "dataset_dir": "evaluation/dataset",
+    "n_questions_total": 28,
+    "n_answerable": 23,
+    "n_unanswerable": 5,
+    "embedding": null,
+    "reranker": null,
+    "llm": null,
+    "created_at": "2026-12-15T06:48:01+00:00",
+    "name": "bm25_chunk_sizes"
+  },
+  "summary": [
+    {
+      "config": "bm25|chunk400|ov60|k4",
+      "mode": "bm25",
+      "chunk_size": 400,
+      "chunk_overlap": 60,
+      "top_k": 4,
+      "n_questions": 23,
+      "hit_at_1": 1.0,
+      "hit_at_k": 1.0,
+      "mrr": 1.0,
+      "passage_recall": 0.9966555183946488,
+      "latency_ms_mean": 0.04329239130292397,
+      "latency_ms_p50": 0.022153000003299894
+    },
+    {
+      "config": "bm25|chunk600|ov90|k4",
+      "mode": "bm25",
+      "chunk_size": 600,
+      "chunk_overlap": 90,
+      "top_k": 4,
+      "n_questions": 23,
+      "hit_at_1": 1.0,
+      "hit_at_k": 1.0,
+      "mrr": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms_mean": 0.031121869562372485,
+      "latency_ms_p50": 0.015017999999145104
+    },
+    {
+      "config": "bm25|chunk800|ov120|k4",
+      "mode": "bm25",
+      "chunk_size": 800,
+      "chunk_overlap": 120,
+      "top_k": 4,
+      "n_questions": 23,
+      "hit_at_1": 1.0,
+      "hit_at_k": 1.0,
+      "mrr": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms_mean": 0.0302817826101763,
+      "latency_ms_p50": 0.015400999984649388
+    },
+    {
+      "config": "bm25|chunk1000|ov150|k4",
+      "mode": "bm25",
+      "chunk_size": 1000,
+      "chunk_overlap": 150,
+      "top_k": 4,
+      "n_questions": 23,
+      "hit_at_1": 1.0,
+      "hit_at_k": 1.0,
+      "mrr": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms_mean": 0.029884869565213867,
+      "latency_ms_p50": 0.014369000012948163
+    },
+    {
+      "config": "bm25|chunk1500|ov225|k4",
+      "mode": "bm25",
+      "chunk_size": 1500,
+      "chunk_overlap": 225,
+      "top_k": 4,
+      "n_questions": 23,
+      "hit_at_1": 1.0,
+      "hit_at_k": 1.0,
+      "mrr": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms_mean": 0.0335047391304314,
+      "latency_ms_p50": 0.013180999985706876
+    }
+  ],
+  "rows": [
+    {
+      "config": "bm25|chunk400|ov60|k4",
+      "mode": "bm25",
+      "chunk_size": 400,
+      "chunk_overlap": 60,
+      "top_k": 4,
+      "question_id": "q01",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.5547499999920547,
+      "retrieved_pages": [
+        1,
+        5,
+        5,
+        6
+      ]
+    },
+    {
+      "config": "bm25|chunk400|ov60|k4",
+      "mode": "bm25",
+      "chunk_size": 400,
+      "chunk_overlap": 60,
+      "top_k": 4,
+      "question_id": "q02",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.026480000002493398,
+      "retrieved_pages": [
+        1,
+        1,
+        3,
+        2
+      ]
+    },
+    {
+      "config": "bm25|chunk400|ov60|k4",
+      "mode": "bm25",
+      "chunk_size": 400,
+      "chunk_overlap": 60,
+      "top_k": 4,
+      "question_id": "q03",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.016033000008519593,
+      "retrieved_pages": [
+        1,
+        1,
+        3
+      ]
+    },
+    {
+      "config": "bm25|chunk400|ov60|k4",
+      "mode": "bm25",
+      "chunk_size": 400,
+      "chunk_overlap": 60,
+      "top_k": 4,
+      "question_id": "q04",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.01714399999741545,
+      "retrieved_pages": [
+        1,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "config": "bm25|chunk400|ov60|k4",
+      "mode": "bm25",
+      "chunk_size": 400,
+      "chunk_overlap": 60,
+      "top_k": 4,
+      "question_id": "q05",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.017993999989585063,
+      "retrieved_pages": [
+        2,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "config": "bm25|chunk400|ov60|k4",
+      "mode": "bm25",
+      "chunk_size": 400,
+      "chunk_overlap": 60,
+      "top_k": 4,
+      "question_id": "q06",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.013604000002942485,
+      "retrieved_pages": [
+        2,
+        2,
+        1,
+        4
+      ]
+    },
+    {
+      "config": "bm25|chunk400|ov60|k4",
+      "mode": "bm25",
+      "chunk_size": 400,
+      "chunk_overlap": 60,
+      "top_k": 4,
+      "question_id": "q07",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.010871000000634012,
+      "retrieved_pages": [
+        2
+      ]
+    },
+    {
+      "config": "bm25|chunk400|ov60|k4",
+      "mode": "bm25",
+      "chunk_size": 400,
+      "chunk_overlap": 60,
+      "top_k": 4,
+      "question_id": "q08",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.014181000011603828,
+      "retrieved_pages": [
+        2,
+        2,
+        6,
+        4
+      ]
+    },
+    {
+      "config": "bm25|chunk400|ov60|k4",
+      "mode": "bm25",
+      "chunk_size": 400,
+      "chunk_overlap": 60,
+      "top_k": 4,
+      "question_id": "q09",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.02509999998778767,
+      "retrieved_pages": [
+        3,
+        2,
+        2,
+        4
+      ]
+    },
+    {
+      "config": "bm25|chunk400|ov60|k4",
+      "mode": "bm25",
+      "chunk_size": 400,
+      "chunk_overlap": 60,
+      "top_k": 4,
+      "question_id": "q10",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.014910999993844598,
+      "retrieved_pages": [
+        3,
+        3
+      ]
+    },
+    {
+      "config": "bm25|chunk400|ov60|k4",
+      "mode": "bm25",
+      "chunk_size": 400,
+      "chunk_overlap": 60,
+      "top_k": 4,
+      "question_id": "q11",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.022153000003299894,
+      "retrieved_pages": [
+        3,
+        4,
+        3,
+        2
+      ]
+    },
+    {
+      "config": "bm25|chunk400|ov60|k4",
+      "mode": "bm25",
+      "chunk_size": 400,
+      "chunk_overlap": 60,
+      "top_k": 4,
+      "question_id": "q12",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.01844199999823104,
+      "retrieved_pages": [
+        3,
+        3,
+        6,
+        2
+      ]
+    },
+    {
+      "config": "bm25|chunk400|ov60|k4",
+      "mode": "bm25",
+      "chunk_size": 400,
+      "chunk_overlap": 60,
+      "top_k": 4,
+      "question_id": "q13",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.024902000006932212,
+      "retrieved_pages": [
+        3,
+        3,
+        6,
+        1
+      ]
+    },
+    {
+      "config": "bm25|chunk400|ov60|k4",
+      "mode": "bm25",
+      "chunk_size": 400,
+      "chunk_overlap": 60,
+      "top_k": 4,
+      "question_id": "q14",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.022164000000657325,
+      "retrieved_pages": [
+        4,
+        4,
+        3,
+        5
+      ]
+    },
+    {
+      "config": "bm25|chunk400|ov60|k4",
+      "mode": "bm25",
+      "chunk_size": 400,
+      "chunk_overlap": 60,
+      "top_k": 4,
+      "question_id": "q15",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 0.9230769230769231,
+      "latency_ms": 0.027711000001318098,
+      "retrieved_pages": [
+        4,
+        4,
+        1,
+        2
+      ]
+    },
+    {
+      "config": "bm25|chunk400|ov60|k4",
+      "mode": "bm25",
+      "chunk_size": 400,
+      "chunk_overlap": 60,
+      "top_k": 4,
+      "question_id": "q16",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.023895999987644245,
+      "retrieved_pages": [
+        4,
+        4,
+        1,
+        3
+      ]
+    },
+    {
+      "config": "bm25|chunk400|ov60|k4",
+      "mode": "bm25",
+      "chunk_size": 400,
+      "chunk_overlap": 60,
+      "top_k": 4,
+      "question_id": "q17",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.02725199999531469,
+      "retrieved_pages": [
+        5,
+        6,
+        1,
+        4
+      ]
+    },
+    {
+      "config": "bm25|chunk400|ov60|k4",
+      "mode": "bm25",
+      "chunk_size": 400,
+      "chunk_overlap": 60,
+      "top_k": 4,
+      "question_id": "q18",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.02319600000078026,
+      "retrieved_pages": [
+        5,
+        5,
+        3,
+        6
+      ]
+    },
+    {
+      "config": "bm25|chunk400|ov60|k4",
+      "mode": "bm25",
+      "chunk_size": 400,
+      "chunk_overlap": 60,
+      "top_k": 4,
+      "question_id": "q19",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.023623999993560574,
+      "retrieved_pages": [
+        5,
+        6,
+        2,
+        4
+      ]
+    },
+    {
+      "config": "bm25|chunk400|ov60|k4",
+      "mode": "bm25",
+      "chunk_size": 400,
+      "chunk_overlap": 60,
+      "top_k": 4,
+      "question_id": "q20",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.01413399999705689,
+      "retrieved_pages": [
+        6,
+        4,
+        4,
+        4
+      ]
+    },
+    {
+      "config": "bm25|chunk400|ov60|k4",
+      "mode": "bm25",
+      "chunk_size": 400,
+      "chunk_overlap": 60,
+      "top_k": 4,
+      "question_id": "q21",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.03170700000509896,
+      "retrieved_pages": [
+        6,
+        6,
+        5,
+        4
+      ]
+    },
+    {
+      "config": "bm25|chunk400|ov60|k4",
+      "mode": "bm25",
+      "chunk_size": 400,
+      "chunk_overlap": 60,
+      "top_k": 4,
+      "question_id": "q22",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.016885999997384715,
+      "retrieved_pages": [
+        6,
+        4,
+        5,
+        5
+      ]
+    },
+    {
+      "config": "bm25|chunk400|ov60|k4",
+      "mode": "bm25",
+      "chunk_size": 400,
+      "chunk_overlap": 60,
+      "top_k": 4,
+      "question_id": "q23",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.008589999993091624,
+      "retrieved_pages": [
+        6
+      ]
+    },
+    {
+      "config": "bm25|chunk600|ov90|k4",
+      "mode": "bm25",
+      "chunk_size": 600,
+      "chunk_overlap": 90,
+      "top_k": 4,
+      "question_id": "q01",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.36555199997678756,
+      "retrieved_pages": [
+        1,
+        5,
+        5,
+        3
+      ]
+    },
+    {
+      "config": "bm25|chunk600|ov90|k4",
+      "mode": "bm25",
+      "chunk_size": 600,
+      "chunk_overlap": 90,
+      "top_k": 4,
+      "question_id": "q02",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.01836199999161181,
+      "retrieved_pages": [
+        1,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "config": "bm25|chunk600|ov90|k4",
+      "mode": "bm25",
+      "chunk_size": 600,
+      "chunk_overlap": 90,
+      "top_k": 4,
+      "question_id": "q03",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.012427000001480337,
+      "retrieved_pages": [
+        1,
+        1,
+        3
+      ]
+    },
+    {
+      "config": "bm25|chunk600|ov90|k4",
+      "mode": "bm25",
+      "chunk_size": 600,
+      "chunk_overlap": 90,
+      "top_k": 4,
+      "question_id": "q04",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.013146999975788276,
+      "retrieved_pages": [
+        1,
+        2,
+        1,
+        3
+      ]
+    },
+    {
+      "config": "bm25|chunk600|ov90|k4",
+      "mode": "bm25",
+      "chunk_size": 600,
+      "chunk_overlap": 90,
+      "top_k": 4,
+      "question_id": "q05",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.014141999997718813,
+      "retrieved_pages": [
+        2,
+        2,
+        3,
+        1
+      ]
+    },
+    {
+      "config": "bm25|chunk600|ov90|k4",
+      "mode": "bm25",
+      "chunk_size": 600,
+      "chunk_overlap": 90,
+      "top_k": 4,
+      "question_id": "q06",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.015017999999145104,
+      "retrieved_pages": [
+        2,
+        2,
+        1,
+        4
+      ]
+    },
+    {
+      "config": "bm25|chunk600|ov90|k4",
+      "mode": "bm25",
+      "chunk_size": 600,
+      "chunk_overlap": 90,
+      "top_k": 4,
+      "question_id": "q07",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.009006999988514508,
+      "retrieved_pages": [
+        2
+      ]
+    },
+    {
+      "config": "bm25|chunk600|ov90|k4",
+      "mode": "bm25",
+      "chunk_size": 600,
+      "chunk_overlap": 90,
+      "top_k": 4,
+      "question_id": "q08",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.010619999983418893,
+      "retrieved_pages": [
+        2,
+        6,
+        4
+      ]
+    },
+    {
+      "config": "bm25|chunk600|ov90|k4",
+      "mode": "bm25",
+      "chunk_size": 600,
+      "chunk_overlap": 90,
+      "top_k": 4,
+      "question_id": "q09",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.017661000015323225,
+      "retrieved_pages": [
+        3,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "config": "bm25|chunk600|ov90|k4",
+      "mode": "bm25",
+      "chunk_size": 600,
+      "chunk_overlap": 90,
+      "top_k": 4,
+      "question_id": "q10",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.011553999996749553,
+      "retrieved_pages": [
+        3
+      ]
+    },
+    {
+      "config": "bm25|chunk600|ov90|k4",
+      "mode": "bm25",
+      "chunk_size": 600,
+      "chunk_overlap": 90,
+      "top_k": 4,
+      "question_id": "q11",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.016649000002644243,
+      "retrieved_pages": [
+        3,
+        4,
+        3,
+        2
+      ]
+    },
+    {
+      "config": "bm25|chunk600|ov90|k4",
+      "mode": "bm25",
+      "chunk_size": 600,
+      "chunk_overlap": 90,
+      "top_k": 4,
+      "question_id": "q12",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.014541000012968652,
+      "retrieved_pages": [
+        3,
+        6,
+        2,
+        1
+      ]
+    },
+    {
+      "config": "bm25|chunk600|ov90|k4",
+      "mode": "bm25",
+      "chunk_size": 600,
+      "chunk_overlap": 90,
+      "top_k": 4,
+      "question_id": "q13",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.014724999999771171,
+      "retrieved_pages": [
+        3,
+        6,
+        1,
+        3
+      ]
+    },
+    {
+      "config": "bm25|chunk600|ov90|k4",
+      "mode": "bm25",
+      "chunk_size": 600,
+      "chunk_overlap": 90,
+      "top_k": 4,
+      "question_id": "q14",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.017593999984910624,
+      "retrieved_pages": [
+        4,
+        3,
+        5,
+        2
+      ]
+    },
+    {
+      "config": "bm25|chunk600|ov90|k4",
+      "mode": "bm25",
+      "chunk_size": 600,
+      "chunk_overlap": 90,
+      "top_k": 4,
+      "question_id": "q15",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.02292199999942568,
+      "retrieved_pages": [
+        4,
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "config": "bm25|chunk600|ov90|k4",
+      "mode": "bm25",
+      "chunk_size": 600,
+      "chunk_overlap": 90,
+      "top_k": 4,
+      "question_id": "q16",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.020188000007692608,
+      "retrieved_pages": [
+        4,
+        4,
+        1,
+        3
+      ]
+    },
+    {
+      "config": "bm25|chunk600|ov90|k4",
+      "mode": "bm25",
+      "chunk_size": 600,
+      "chunk_overlap": 90,
+      "top_k": 4,
+      "question_id": "q17",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.021459999999251522,
+      "retrieved_pages": [
+        5,
+        6,
+        1,
+        4
+      ]
+    },
+    {
+      "config": "bm25|chunk600|ov90|k4",
+      "mode": "bm25",
+      "chunk_size": 600,
+      "chunk_overlap": 90,
+      "top_k": 4,
+      "question_id": "q18",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.021991000011212236,
+      "retrieved_pages": [
+        5,
+        5,
+        3,
+        6
+      ]
+    },
+    {
+      "config": "bm25|chunk600|ov90|k4",
+      "mode": "bm25",
+      "chunk_size": 600,
+      "chunk_overlap": 90,
+      "top_k": 4,
+      "question_id": "q19",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.02054899999848203,
+      "retrieved_pages": [
+        5,
+        2,
+        6,
+        4
+      ]
+    },
+    {
+      "config": "bm25|chunk600|ov90|k4",
+      "mode": "bm25",
+      "chunk_size": 600,
+      "chunk_overlap": 90,
+      "top_k": 4,
+      "question_id": "q20",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.011495999984845184,
+      "retrieved_pages": [
+        6,
+        4,
+        4
+      ]
+    },
+    {
+      "config": "bm25|chunk600|ov90|k4",
+      "mode": "bm25",
+      "chunk_size": 600,
+      "chunk_overlap": 90,
+      "top_k": 4,
+      "question_id": "q21",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.024114000012787074,
+      "retrieved_pages": [
+        6,
+        5,
+        6,
+        3
+      ]
+    },
+    {
+      "config": "bm25|chunk600|ov90|k4",
+      "mode": "bm25",
+      "chunk_size": 600,
+      "chunk_overlap": 90,
+      "top_k": 4,
+      "question_id": "q22",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.01428199999509161,
+      "retrieved_pages": [
+        6,
+        4,
+        4,
+        5
+      ]
+    },
+    {
+      "config": "bm25|chunk600|ov90|k4",
+      "mode": "bm25",
+      "chunk_size": 600,
+      "chunk_overlap": 90,
+      "top_k": 4,
+      "question_id": "q23",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.007801999998946485,
+      "retrieved_pages": [
+        6
+      ]
+    },
+    {
+      "config": "bm25|chunk800|ov120|k4",
+      "mode": "bm25",
+      "chunk_size": 800,
+      "chunk_overlap": 120,
+      "top_k": 4,
+      "question_id": "q01",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.3476569999918411,
+      "retrieved_pages": [
+        1,
+        5,
+        3,
+        6
+      ]
+    },
+    {
+      "config": "bm25|chunk800|ov120|k4",
+      "mode": "bm25",
+      "chunk_size": 800,
+      "chunk_overlap": 120,
+      "top_k": 4,
+      "question_id": "q02",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.02079099999718892,
+      "retrieved_pages": [
+        1,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "config": "bm25|chunk800|ov120|k4",
+      "mode": "bm25",
+      "chunk_size": 800,
+      "chunk_overlap": 120,
+      "top_k": 4,
+      "question_id": "q03",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.012040000001434237,
+      "retrieved_pages": [
+        1,
+        1,
+        3
+      ]
+    },
+    {
+      "config": "bm25|chunk800|ov120|k4",
+      "mode": "bm25",
+      "chunk_size": 800,
+      "chunk_overlap": 120,
+      "top_k": 4,
+      "question_id": "q04",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.012433999984295951,
+      "retrieved_pages": [
+        1,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "config": "bm25|chunk800|ov120|k4",
+      "mode": "bm25",
+      "chunk_size": 800,
+      "chunk_overlap": 120,
+      "top_k": 4,
+      "question_id": "q05",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.01624200001515419,
+      "retrieved_pages": [
+        2,
+        3,
+        1,
+        4
+      ]
+    },
+    {
+      "config": "bm25|chunk800|ov120|k4",
+      "mode": "bm25",
+      "chunk_size": 800,
+      "chunk_overlap": 120,
+      "top_k": 4,
+      "question_id": "q06",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.01078299999335286,
+      "retrieved_pages": [
+        2,
+        1,
+        4
+      ]
+    },
+    {
+      "config": "bm25|chunk800|ov120|k4",
+      "mode": "bm25",
+      "chunk_size": 800,
+      "chunk_overlap": 120,
+      "top_k": 4,
+      "question_id": "q07",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.008686999990459299,
+      "retrieved_pages": [
+        2
+      ]
+    },
+    {
+      "config": "bm25|chunk800|ov120|k4",
+      "mode": "bm25",
+      "chunk_size": 800,
+      "chunk_overlap": 120,
+      "top_k": 4,
+      "question_id": "q08",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.010627000023077926,
+      "retrieved_pages": [
+        2,
+        6,
+        4,
+        6
+      ]
+    },
+    {
+      "config": "bm25|chunk800|ov120|k4",
+      "mode": "bm25",
+      "chunk_size": 800,
+      "chunk_overlap": 120,
+      "top_k": 4,
+      "question_id": "q09",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.01448599999775979,
+      "retrieved_pages": [
+        3,
+        2,
+        4
+      ]
+    },
+    {
+      "config": "bm25|chunk800|ov120|k4",
+      "mode": "bm25",
+      "chunk_size": 800,
+      "chunk_overlap": 120,
+      "top_k": 4,
+      "question_id": "q10",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.009949000002507091,
+      "retrieved_pages": [
+        3
+      ]
+    },
+    {
+      "config": "bm25|chunk800|ov120|k4",
+      "mode": "bm25",
+      "chunk_size": 800,
+      "chunk_overlap": 120,
+      "top_k": 4,
+      "question_id": "q11",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.01678900000001704,
+      "retrieved_pages": [
+        3,
+        4,
+        2
+      ]
+    },
+    {
+      "config": "bm25|chunk800|ov120|k4",
+      "mode": "bm25",
+      "chunk_size": 800,
+      "chunk_overlap": 120,
+      "top_k": 4,
+      "question_id": "q12",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.02051500001698514,
+      "retrieved_pages": [
+        3,
+        3,
+        6,
+        2
+      ]
+    },
+    {
+      "config": "bm25|chunk800|ov120|k4",
+      "mode": "bm25",
+      "chunk_size": 800,
+      "chunk_overlap": 120,
+      "top_k": 4,
+      "question_id": "q13",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.014739999983248708,
+      "retrieved_pages": [
+        3,
+        3,
+        6,
+        1
+      ]
+    },
+    {
+      "config": "bm25|chunk800|ov120|k4",
+      "mode": "bm25",
+      "chunk_size": 800,
+      "chunk_overlap": 120,
+      "top_k": 4,
+      "question_id": "q14",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.016342000009217372,
+      "retrieved_pages": [
+        4,
+        3,
+        5,
+        1
+      ]
+    },
+    {
+      "config": "bm25|chunk800|ov120|k4",
+      "mode": "bm25",
+      "chunk_size": 800,
+      "chunk_overlap": 120,
+      "top_k": 4,
+      "question_id": "q15",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.025583999985201444,
+      "retrieved_pages": [
+        4,
+        1,
+        2,
+        5
+      ]
+    },
+    {
+      "config": "bm25|chunk800|ov120|k4",
+      "mode": "bm25",
+      "chunk_size": 800,
+      "chunk_overlap": 120,
+      "top_k": 4,
+      "question_id": "q16",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.02023300001496864,
+      "retrieved_pages": [
+        4,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "config": "bm25|chunk800|ov120|k4",
+      "mode": "bm25",
+      "chunk_size": 800,
+      "chunk_overlap": 120,
+      "top_k": 4,
+      "question_id": "q17",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.0183949999836841,
+      "retrieved_pages": [
+        5,
+        4,
+        6,
+        6
+      ]
+    },
+    {
+      "config": "bm25|chunk800|ov120|k4",
+      "mode": "bm25",
+      "chunk_size": 800,
+      "chunk_overlap": 120,
+      "top_k": 4,
+      "question_id": "q18",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.015400999984649388,
+      "retrieved_pages": [
+        5,
+        6,
+        3,
+        6
+      ]
+    },
+    {
+      "config": "bm25|chunk800|ov120|k4",
+      "mode": "bm25",
+      "chunk_size": 800,
+      "chunk_overlap": 120,
+      "top_k": 4,
+      "question_id": "q19",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.016864000002669854,
+      "retrieved_pages": [
+        5,
+        2,
+        6,
+        4
+      ]
+    },
+    {
+      "config": "bm25|chunk800|ov120|k4",
+      "mode": "bm25",
+      "chunk_size": 800,
+      "chunk_overlap": 120,
+      "top_k": 4,
+      "question_id": "q20",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.012783000016725055,
+      "retrieved_pages": [
+        6,
+        4
+      ]
+    },
+    {
+      "config": "bm25|chunk800|ov120|k4",
+      "mode": "bm25",
+      "chunk_size": 800,
+      "chunk_overlap": 120,
+      "top_k": 4,
+      "question_id": "q21",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.03672600001891624,
+      "retrieved_pages": [
+        6,
+        5,
+        3,
+        4
+      ]
+    },
+    {
+      "config": "bm25|chunk800|ov120|k4",
+      "mode": "bm25",
+      "chunk_size": 800,
+      "chunk_overlap": 120,
+      "top_k": 4,
+      "question_id": "q22",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.011642000004030706,
+      "retrieved_pages": [
+        6,
+        6,
+        4,
+        5
+      ]
+    },
+    {
+      "config": "bm25|chunk800|ov120|k4",
+      "mode": "bm25",
+      "chunk_size": 800,
+      "chunk_overlap": 120,
+      "top_k": 4,
+      "question_id": "q23",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.006771000016669859,
+      "retrieved_pages": [
+        6
+      ]
+    },
+    {
+      "config": "bm25|chunk1000|ov150|k4",
+      "mode": "bm25",
+      "chunk_size": 1000,
+      "chunk_overlap": 150,
+      "top_k": 4,
+      "question_id": "q01",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.38724199998796394,
+      "retrieved_pages": [
+        1,
+        5,
+        3,
+        6
+      ]
+    },
+    {
+      "config": "bm25|chunk1000|ov150|k4",
+      "mode": "bm25",
+      "chunk_size": 1000,
+      "chunk_overlap": 150,
+      "top_k": 4,
+      "question_id": "q02",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.015875000002552042,
+      "retrieved_pages": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "config": "bm25|chunk1000|ov150|k4",
+      "mode": "bm25",
+      "chunk_size": 1000,
+      "chunk_overlap": 150,
+      "top_k": 4,
+      "question_id": "q03",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.0147709999964718,
+      "retrieved_pages": [
+        1,
+        3
+      ]
+    },
+    {
+      "config": "bm25|chunk1000|ov150|k4",
+      "mode": "bm25",
+      "chunk_size": 1000,
+      "chunk_overlap": 150,
+      "top_k": 4,
+      "question_id": "q04",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.011448999998719955,
+      "retrieved_pages": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "config": "bm25|chunk1000|ov150|k4",
+      "mode": "bm25",
+      "chunk_size": 1000,
+      "chunk_overlap": 150,
+      "top_k": 4,
+      "question_id": "q05",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.011742999987518488,
+      "retrieved_pages": [
+        2,
+        3,
+        4,
+        1
+      ]
+    },
+    {
+      "config": "bm25|chunk1000|ov150|k4",
+      "mode": "bm25",
+      "chunk_size": 1000,
+      "chunk_overlap": 150,
+      "top_k": 4,
+      "question_id": "q06",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.010935000005929396,
+      "retrieved_pages": [
+        2,
+        4,
+        1
+      ]
+    },
+    {
+      "config": "bm25|chunk1000|ov150|k4",
+      "mode": "bm25",
+      "chunk_size": 1000,
+      "chunk_overlap": 150,
+      "top_k": 4,
+      "question_id": "q07",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.007321999987652816,
+      "retrieved_pages": [
+        2
+      ]
+    },
+    {
+      "config": "bm25|chunk1000|ov150|k4",
+      "mode": "bm25",
+      "chunk_size": 1000,
+      "chunk_overlap": 150,
+      "top_k": 4,
+      "question_id": "q08",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.009656000003133158,
+      "retrieved_pages": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "config": "bm25|chunk1000|ov150|k4",
+      "mode": "bm25",
+      "chunk_size": 1000,
+      "chunk_overlap": 150,
+      "top_k": 4,
+      "question_id": "q09",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.019188999999641965,
+      "retrieved_pages": [
+        3,
+        2,
+        4
+      ]
+    },
+    {
+      "config": "bm25|chunk1000|ov150|k4",
+      "mode": "bm25",
+      "chunk_size": 1000,
+      "chunk_overlap": 150,
+      "top_k": 4,
+      "question_id": "q10",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.010914999990063734,
+      "retrieved_pages": [
+        3
+      ]
+    },
+    {
+      "config": "bm25|chunk1000|ov150|k4",
+      "mode": "bm25",
+      "chunk_size": 1000,
+      "chunk_overlap": 150,
+      "top_k": 4,
+      "question_id": "q11",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.014177999986486611,
+      "retrieved_pages": [
+        3,
+        4,
+        2
+      ]
+    },
+    {
+      "config": "bm25|chunk1000|ov150|k4",
+      "mode": "bm25",
+      "chunk_size": 1000,
+      "chunk_overlap": 150,
+      "top_k": 4,
+      "question_id": "q12",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.012647999994896963,
+      "retrieved_pages": [
+        3,
+        6,
+        2,
+        1
+      ]
+    },
+    {
+      "config": "bm25|chunk1000|ov150|k4",
+      "mode": "bm25",
+      "chunk_size": 1000,
+      "chunk_overlap": 150,
+      "top_k": 4,
+      "question_id": "q13",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.015697999998565138,
+      "retrieved_pages": [
+        3,
+        6,
+        1,
+        2
+      ]
+    },
+    {
+      "config": "bm25|chunk1000|ov150|k4",
+      "mode": "bm25",
+      "chunk_size": 1000,
+      "chunk_overlap": 150,
+      "top_k": 4,
+      "question_id": "q14",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.015275000009751238,
+      "retrieved_pages": [
+        4,
+        5,
+        2,
+        1
+      ]
+    },
+    {
+      "config": "bm25|chunk1000|ov150|k4",
+      "mode": "bm25",
+      "chunk_size": 1000,
+      "chunk_overlap": 150,
+      "top_k": 4,
+      "question_id": "q15",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.021738000015147918,
+      "retrieved_pages": [
+        4,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "config": "bm25|chunk1000|ov150|k4",
+      "mode": "bm25",
+      "chunk_size": 1000,
+      "chunk_overlap": 150,
+      "top_k": 4,
+      "question_id": "q16",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.015453000003162742,
+      "retrieved_pages": [
+        4,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "config": "bm25|chunk1000|ov150|k4",
+      "mode": "bm25",
+      "chunk_size": 1000,
+      "chunk_overlap": 150,
+      "top_k": 4,
+      "question_id": "q17",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.017033999995419435,
+      "retrieved_pages": [
+        5,
+        1,
+        4,
+        6
+      ]
+    },
+    {
+      "config": "bm25|chunk1000|ov150|k4",
+      "mode": "bm25",
+      "chunk_size": 1000,
+      "chunk_overlap": 150,
+      "top_k": 4,
+      "question_id": "q18",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.014369000012948163,
+      "retrieved_pages": [
+        5,
+        6,
+        3,
+        4
+      ]
+    },
+    {
+      "config": "bm25|chunk1000|ov150|k4",
+      "mode": "bm25",
+      "chunk_size": 1000,
+      "chunk_overlap": 150,
+      "top_k": 4,
+      "question_id": "q19",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.015445999991925419,
+      "retrieved_pages": [
+        5,
+        2,
+        6,
+        4
+      ]
+    },
+    {
+      "config": "bm25|chunk1000|ov150|k4",
+      "mode": "bm25",
+      "chunk_size": 1000,
+      "chunk_overlap": 150,
+      "top_k": 4,
+      "question_id": "q20",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.012939000015421698,
+      "retrieved_pages": [
+        6,
+        4
+      ]
+    },
+    {
+      "config": "bm25|chunk1000|ov150|k4",
+      "mode": "bm25",
+      "chunk_size": 1000,
+      "chunk_overlap": 150,
+      "top_k": 4,
+      "question_id": "q21",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.017538000008698873,
+      "retrieved_pages": [
+        6,
+        5,
+        3,
+        4
+      ]
+    },
+    {
+      "config": "bm25|chunk1000|ov150|k4",
+      "mode": "bm25",
+      "chunk_size": 1000,
+      "chunk_overlap": 150,
+      "top_k": 4,
+      "question_id": "q22",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.008661000009624331,
+      "retrieved_pages": [
+        6,
+        4,
+        5,
+        1
+      ]
+    },
+    {
+      "config": "bm25|chunk1000|ov150|k4",
+      "mode": "bm25",
+      "chunk_size": 1000,
+      "chunk_overlap": 150,
+      "top_k": 4,
+      "question_id": "q23",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.007277999998223095,
+      "retrieved_pages": [
+        6
+      ]
+    },
+    {
+      "config": "bm25|chunk1500|ov225|k4",
+      "mode": "bm25",
+      "chunk_size": 1500,
+      "chunk_overlap": 225,
+      "top_k": 4,
+      "question_id": "q01",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.467087000004085,
+      "retrieved_pages": [
+        1,
+        5,
+        3,
+        6
+      ]
+    },
+    {
+      "config": "bm25|chunk1500|ov225|k4",
+      "mode": "bm25",
+      "chunk_size": 1500,
+      "chunk_overlap": 225,
+      "top_k": 4,
+      "question_id": "q02",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.01771200001599027,
+      "retrieved_pages": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "config": "bm25|chunk1500|ov225|k4",
+      "mode": "bm25",
+      "chunk_size": 1500,
+      "chunk_overlap": 225,
+      "top_k": 4,
+      "question_id": "q03",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.010897999999315289,
+      "retrieved_pages": [
+        1,
+        3
+      ]
+    },
+    {
+      "config": "bm25|chunk1500|ov225|k4",
+      "mode": "bm25",
+      "chunk_size": 1500,
+      "chunk_overlap": 225,
+      "top_k": 4,
+      "question_id": "q04",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.017178999996758648,
+      "retrieved_pages": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "config": "bm25|chunk1500|ov225|k4",
+      "mode": "bm25",
+      "chunk_size": 1500,
+      "chunk_overlap": 225,
+      "top_k": 4,
+      "question_id": "q05",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.013305000010177537,
+      "retrieved_pages": [
+        2,
+        3,
+        4,
+        1
+      ]
+    },
+    {
+      "config": "bm25|chunk1500|ov225|k4",
+      "mode": "bm25",
+      "chunk_size": 1500,
+      "chunk_overlap": 225,
+      "top_k": 4,
+      "question_id": "q06",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.01168200000734032,
+      "retrieved_pages": [
+        2,
+        4,
+        1
+      ]
+    },
+    {
+      "config": "bm25|chunk1500|ov225|k4",
+      "mode": "bm25",
+      "chunk_size": 1500,
+      "chunk_overlap": 225,
+      "top_k": 4,
+      "question_id": "q07",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.007484000008162184,
+      "retrieved_pages": [
+        2
+      ]
+    },
+    {
+      "config": "bm25|chunk1500|ov225|k4",
+      "mode": "bm25",
+      "chunk_size": 1500,
+      "chunk_overlap": 225,
+      "top_k": 4,
+      "question_id": "q08",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.009479999988570853,
+      "retrieved_pages": [
+        2,
+        4,
+        6
+      ]
+    },
+    {
+      "config": "bm25|chunk1500|ov225|k4",
+      "mode": "bm25",
+      "chunk_size": 1500,
+      "chunk_overlap": 225,
+      "top_k": 4,
+      "question_id": "q09",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.012529999992239027,
+      "retrieved_pages": [
+        3,
+        2,
+        4
+      ]
+    },
+    {
+      "config": "bm25|chunk1500|ov225|k4",
+      "mode": "bm25",
+      "chunk_size": 1500,
+      "chunk_overlap": 225,
+      "top_k": 4,
+      "question_id": "q10",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.009124999991172444,
+      "retrieved_pages": [
+        3
+      ]
+    },
+    {
+      "config": "bm25|chunk1500|ov225|k4",
+      "mode": "bm25",
+      "chunk_size": 1500,
+      "chunk_overlap": 225,
+      "top_k": 4,
+      "question_id": "q11",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.013180999985706876,
+      "retrieved_pages": [
+        3,
+        4,
+        2
+      ]
+    },
+    {
+      "config": "bm25|chunk1500|ov225|k4",
+      "mode": "bm25",
+      "chunk_size": 1500,
+      "chunk_overlap": 225,
+      "top_k": 4,
+      "question_id": "q12",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.01217399997699431,
+      "retrieved_pages": [
+        3,
+        6,
+        2,
+        1
+      ]
+    },
+    {
+      "config": "bm25|chunk1500|ov225|k4",
+      "mode": "bm25",
+      "chunk_size": 1500,
+      "chunk_overlap": 225,
+      "top_k": 4,
+      "question_id": "q13",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.012080000004743852,
+      "retrieved_pages": [
+        3,
+        6,
+        1,
+        2
+      ]
+    },
+    {
+      "config": "bm25|chunk1500|ov225|k4",
+      "mode": "bm25",
+      "chunk_size": 1500,
+      "chunk_overlap": 225,
+      "top_k": 4,
+      "question_id": "q14",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.018017000002146233,
+      "retrieved_pages": [
+        4,
+        5,
+        2,
+        1
+      ]
+    },
+    {
+      "config": "bm25|chunk1500|ov225|k4",
+      "mode": "bm25",
+      "chunk_size": 1500,
+      "chunk_overlap": 225,
+      "top_k": 4,
+      "question_id": "q15",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.018820999997615218,
+      "retrieved_pages": [
+        4,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "config": "bm25|chunk1500|ov225|k4",
+      "mode": "bm25",
+      "chunk_size": 1500,
+      "chunk_overlap": 225,
+      "top_k": 4,
+      "question_id": "q16",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.01720199998089811,
+      "retrieved_pages": [
+        4,
+        1,
+        3,
+        6
+      ]
+    },
+    {
+      "config": "bm25|chunk1500|ov225|k4",
+      "mode": "bm25",
+      "chunk_size": 1500,
+      "chunk_overlap": 225,
+      "top_k": 4,
+      "question_id": "q17",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.01690199999870856,
+      "retrieved_pages": [
+        5,
+        1,
+        6,
+        4
+      ]
+    },
+    {
+      "config": "bm25|chunk1500|ov225|k4",
+      "mode": "bm25",
+      "chunk_size": 1500,
+      "chunk_overlap": 225,
+      "top_k": 4,
+      "question_id": "q18",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.0161750000131633,
+      "retrieved_pages": [
+        5,
+        6,
+        3,
+        4
+      ]
+    },
+    {
+      "config": "bm25|chunk1500|ov225|k4",
+      "mode": "bm25",
+      "chunk_size": 1500,
+      "chunk_overlap": 225,
+      "top_k": 4,
+      "question_id": "q19",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.015241999989257238,
+      "retrieved_pages": [
+        5,
+        2,
+        6,
+        4
+      ]
+    },
+    {
+      "config": "bm25|chunk1500|ov225|k4",
+      "mode": "bm25",
+      "chunk_size": 1500,
+      "chunk_overlap": 225,
+      "top_k": 4,
+      "question_id": "q20",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.010039000017059152,
+      "retrieved_pages": [
+        6,
+        4
+      ]
+    },
+    {
+      "config": "bm25|chunk1500|ov225|k4",
+      "mode": "bm25",
+      "chunk_size": 1500,
+      "chunk_overlap": 225,
+      "top_k": 4,
+      "question_id": "q21",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.022732000019232146,
+      "retrieved_pages": [
+        6,
+        5,
+        3,
+        4
+      ]
+    },
+    {
+      "config": "bm25|chunk1500|ov225|k4",
+      "mode": "bm25",
+      "chunk_size": 1500,
+      "chunk_overlap": 225,
+      "top_k": 4,
+      "question_id": "q22",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.010059000004503105,
+      "retrieved_pages": [
+        6,
+        4,
+        5,
+        1
+      ]
+    },
+    {
+      "config": "bm25|chunk1500|ov225|k4",
+      "mode": "bm25",
+      "chunk_size": 1500,
+      "chunk_overlap": 225,
+      "top_k": 4,
+      "question_id": "q23",
+      "hit_at_1": true,
+      "hit_at_k": true,
+      "reciprocal_rank": 1.0,
+      "passage_recall": 1.0,
+      "latency_ms": 0.011502999996082508,
+      "retrieved_pages": [
+        6
+      ]
+    }
+  ],
+  "skipped": []
+}
