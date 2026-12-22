@@ -1,4 +1,5 @@
 -r ../backend/requirements.txt
-streamlit>=1.40
-httpx>=0.27
-python-dotenv
+
+streamlit>=1.40,<2.0
+httpx>=0.27,<1.0
+python-dotenv>=1.0
