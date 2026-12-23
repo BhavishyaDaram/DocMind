@@ -1,7 +1,6 @@
 # Environment variables and secrets
 .env
 .env.*
-.streamlit/secrets.toml
 
 # Python
 __pycache__/
@@ -11,36 +10,10 @@ venv/
 
 # Local database and vector stores
 chroma_db/
-chroma_db*/
-chroma_eval/
-uploads/
-.pytest_cache/
-.ruff_cache/
+vector\ store/
 
 # macOS
 .DS_Store
 
 # Generated files
 *.log
-
-# Frontend
-node_modules/
-dist/
-.vite/
-
-# Environment variables
-.env
-.env.*
-!.env.example
-
-# Python
-__pycache__/
-*.pyc
-.venv/
-venv/
-
-# System files
-.DS_Store
-
-# Local storage
-backend/storage/

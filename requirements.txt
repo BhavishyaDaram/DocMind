@@ -1,30 +1,52 @@
-streamlit
-python-dotenv
 langchain
 langchain-core
 langchain-community
-langchain-text-splitters
-langchain-huggingface
-langchain-google-genai
+
+# LLM Providers
+
+langchain-openai
+langchain-mistralai
+openai
+mistralai
+
+# Vector Database
+
 chromadb
+
+# Embedding Models
+
 sentence-transformers
+
+# Document Loaders dependencies
+
 pypdf
-chromadb==1.5.9
-langchain==1.4.2
-langchain-chroma==1.2.0
-langchain-classic==1.0.8
-langchain-community==0.4.2
-langchain-core==1.9.2
-langchain-google-genai==4.4.0
-langchain-groq==1.2.1
-langchain-huggingface==1.2.2
-langchain-mistralai==1.1.6
-langchain-openai==1.6.2
-langchain-protocol==0.0.22
-langchain-tavily==0.2.18
-langchain-text-splitters==1.1.2
-langchain-transformers==0.1.1
-pypdf==7.3.1
-pypdfium2==5.13.0
-sentence-transformers==6.1.0
-streamlit==1.64.0
+unstructured
+beautifulsoup4
+lxml
+
+# Text Processing
+
+tiktoken
+
+# Environment Variables
+
+python-dotenv
+
+# Data Handling
+
+pandas
+numpy
+
+# API / App Layer (optional but common in RAG apps)
+
+fastapi
+uvicorn
+
+# UI (optional)
+
+streamlit
+
+# Utilities
+
+tqdm
+requests
