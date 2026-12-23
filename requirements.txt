@@ -52,3 +52,7 @@ tqdm
 requests
 langchain-huggingface
 sentence-transformers
+
+langchain-google-genai
+langchain-huggingface
+sentence-transformers
