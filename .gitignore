@@ -9,7 +9,6 @@ __pycache__/
 venv/
 
 # Local database and vector stores
-chroma_db/
 vector\ store/
 
 # macOS
