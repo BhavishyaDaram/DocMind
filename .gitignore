@@ -16,3 +16,4 @@ vector\ store/
 
 # Generated files
 *.log
+chroma_db/
