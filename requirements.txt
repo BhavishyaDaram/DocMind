@@ -53,6 +53,6 @@ requests
 langchain-huggingface
 sentence-transformers
 
-langchain-google-genai
+langchain-google-genai>=4
 langchain-huggingface
 sentence-transformers

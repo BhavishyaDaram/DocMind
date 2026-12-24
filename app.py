@@ -9,16 +9,13 @@ Run with:
 
 Architecture is unchanged:
 - same embedding model
-- same Chroma DB
-- same retriever settings
+- in-memory vector store, one per browser session
 - same Gemini model and prompt
 - API key still comes from .env
 """
 
 import os
-import re
 import html
-import time
 import tempfile
 from datetime import datetime
 
@@ -38,7 +35,7 @@ st.set_page_config(
 # ---------------- Load RAG pipeline ----------------
 
 try:
-    from rag_core import get_answer, ingest_pdf
+    from rag_core import stream_answer, ingest_pdf, new_store
 
     RAG_READY = True
     RAG_ERROR = None
@@ -196,17 +193,10 @@ for k, v in defaults.items():
 
 # ---------------- Helpers ----------------
 
-def normalize_answer(answer) -> str:
-    """Gemini can return a list of content parts; flatten to plain text."""
-    if isinstance(answer, list):
-        parts = []
-        for item in answer:
-            if isinstance(item, dict):
-                parts.append(item.get("text", ""))
-            else:
-                parts.append(str(item))
-        answer = "".join(parts)
-    return answer if isinstance(answer, str) else str(answer)
+def get_store():
+    if "store" not in st.session_state:
+        st.session_state.store = new_store()
+    return st.session_state.store
 
 
 def docs_to_sources(docs) -> list:
@@ -252,15 +242,6 @@ def export_chat_md() -> str:
     return "\n".join(lines)
 
 
-def stream_text(placeholder, text: str):
-    shown = ""
-    for token in re.findall(r"\S+\s*", text):
-        shown += token
-        placeholder.markdown(shown + "▌")
-        time.sleep(0.008)
-    placeholder.markdown(shown)
-
-
 def render_upload_card():
     with st.container(border=True):
         st.markdown('<div class="card-title">📎 Add a document</div>', unsafe_allow_html=True)
@@ -288,7 +269,9 @@ def render_upload_card():
                                 tmp.write(uploaded_file.getbuffer())
                                 tmp_path = tmp.name
 
-                            num_chunks = ingest_pdf(tmp_path, source_name=uploaded_file.name)
+                            num_chunks = ingest_pdf(tmp_path, get_store(), source_name=uploaded_file.name)
+                            if num_chunks == 0:
+                                raise ValueError("No text found. Is it a scanned PDF?")
                             st.session_state.ingested_files.append(uploaded_file.name)
                             st.toast(f"Added '{uploaded_file.name}' ({num_chunks} chunks indexed)", icon="✅")
                             st.rerun()
@@ -356,7 +339,6 @@ if not RAG_READY:
         f"**Details:** {RAG_ERROR}\n\n"
         "Common fixes:\n"
         "- Make sure a `.env` file exists in the project root with `GEMINI_API_KEY=...`\n"
-        "- Make sure the `chroma_db` folder exists in the project root and is populated\n"
         "- Make sure all packages from `requirements.txt` are installed",
         icon="🚫",
     )
@@ -408,19 +390,16 @@ if query:
         st.markdown(query)
 
     with st.chat_message("assistant"):
-        placeholder = st.empty()
+        docs = []
+        try:
+            with st.spinner("Searching your document..."):
+                chunks, docs = stream_answer(query, get_store())
+            answer = st.write_stream(chunks)
+        except Exception as e:
+            answer = f"⚠️ Something went wrong while answering: {e}"
+            st.markdown(answer)
 
-        with st.spinner("Retrieving context and generating answer..."):
-            try:
-                answer, docs = get_answer(query)
-            except Exception as e:
-                answer = f"⚠️ Something went wrong while answering: {e}"
-                docs = []
-
-        answer = normalize_answer(answer)
         sources = docs_to_sources(docs)
-
-        stream_text(placeholder, answer)
 
         if show_sources and sources:
             render_sources(sources)

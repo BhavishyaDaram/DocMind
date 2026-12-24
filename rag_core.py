@@ -1,8 +1,9 @@
 import os
+from functools import lru_cache
 
 from dotenv import load_dotenv
 from langchain_huggingface import HuggingFaceEmbeddings
-from langchain_community.vectorstores import Chroma
+from langchain_core.vectorstores import InMemoryVectorStore
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_google_genai import ChatGoogleGenerativeAI
@@ -11,7 +12,6 @@ from langchain_core.prompts import ChatPromptTemplate
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 ENV_PATH = os.path.join(BASE_DIR, ".env")
-CHROMA_DIR = os.path.join(BASE_DIR, "chroma_db")
 
 load_dotenv(ENV_PATH)
 
@@ -33,45 +33,25 @@ def check_api_key():
         )
 
 
+# Loaded once per server process, not on every question
+@lru_cache(maxsize=1)
 def get_embedding_model():
-    return HuggingFaceEmbeddings(
-        model_name=EMBEDDING_MODEL
-    )
+    return HuggingFaceEmbeddings(model_name=EMBEDDING_MODEL)
 
 
-def get_vectorstore():
-    if not os.path.exists(CHROMA_DIR):
-        raise RuntimeError(
-            "Chroma database not found. Run create_database.py first."
-        )
-
-    embedding_model = get_embedding_model()
-
-    return Chroma(
-        persist_directory=CHROMA_DIR,
-        embedding_function=embedding_model
-    )
+def new_store():
+    """An empty store that holds only one user's uploads."""
+    return InMemoryVectorStore(get_embedding_model())
 
 
-def get_retriever():
-    vectorstore = get_vectorstore()
-
-    return vectorstore.as_retriever(
-        search_type="mmr",
-        search_kwargs={
-            "k": 4,
-            "fetch_k": 10,
-            "lambda_mult": 0.5
-        }
-    )
-
-
+@lru_cache(maxsize=1)
 def get_llm():
     check_api_key()
 
     return ChatGoogleGenerativeAI(
         model=GEMINI_MODEL,
-        temperature=0
+        temperature=0,
+        thinking_level="low"
     )
 
 
@@ -106,7 +86,7 @@ text_splitter = RecursiveCharacterTextSplitter(
 )
 
 
-def ingest_pdf(file_path: str, source_name: str | None = None):
+def ingest_pdf(file_path: str, store, source_name: str | None = None):
     loader = PyPDFLoader(file_path)
 
     pages = loader.load()
@@ -121,50 +101,39 @@ def ingest_pdf(file_path: str, source_name: str | None = None):
     if not chunks:
         return 0
 
-    vectorstore = get_vectorstore()
-
-    vectorstore.add_documents(chunks)
+    store.add_documents(chunks)
 
     return len(chunks)
 
 
-def get_answer(query: str):
-    if not query or not query.strip():
-        return "Please enter a question.", []
+# Up to this many chunks, send the whole document (better summaries)
+FULL_CONTEXT_LIMIT = 30
 
-    retriever = get_retriever()
 
-    docs = retriever.invoke(query)
+def to_text(content) -> str:
+    if isinstance(content, list):
+        return "".join(
+            c.get("text", "") if isinstance(c, dict) else str(c)
+            for c in content
+        )
+    return str(content)
 
-    context = "\n\n".join(
-        doc.page_content for doc in docs
-    )
 
-    final_prompt = prompt.invoke(
-        {
-            "context": context,
-            "question": query
-        }
-    )
+def stream_answer(query: str, store):
+    """Returns (generator of answer text, retrieved docs)."""
+    if not store.store:
+        return iter(["Please upload a PDF and click Add first."]), []
 
+    if len(store.store) <= FULL_CONTEXT_LIMIT:
+        docs = store.similarity_search(query, k=len(store.store))
+        docs.sort(key=lambda d: (d.metadata["source"], d.metadata.get("page", 0)))
+    else:
+        docs = store.max_marginal_relevance_search(
+            query, k=6, fetch_k=20, lambda_mult=0.7
+        )
+
+    context = "\n\n".join(doc.page_content for doc in docs)
+    final_prompt = prompt.invoke({"context": context, "question": query})
     llm = get_llm()
 
-    response = llm.invoke(final_prompt)
-
-    answer = response.content
-
-    if isinstance(answer, list):
-        text_parts = []
-
-        for item in answer:
-            if isinstance(item, dict):
-                text_parts.append(item.get("text", ""))
-            else:
-                text_parts.append(str(item))
-
-        answer = "".join(text_parts)
-
-    if not isinstance(answer, str):
-        answer = str(answer)
-
-    return answer, docs
+    return (to_text(c.content) for c in llm.stream(final_prompt)), docs
