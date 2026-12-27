@@ -1,5 +1,5 @@
 """
-DocuMind — RAG Document Intelligence Assistant
+DocMind — RAG Document Intelligence Assistant
 streamlit_app.py
 
 Web UI for the existing RAG pipeline (rag_core.py).
@@ -25,7 +25,7 @@ import streamlit as st
 # ---------------- Page config ----------------
 
 st.set_page_config(
-    page_title="DocuMind · Chat with your documents",
+    page_title="DocMind · Chat with your documents",
     page_icon="📄",
     layout="centered",
     initial_sidebar_state="collapsed",
@@ -230,9 +230,9 @@ def render_sources(sources: list):
 
 
 def export_chat_md() -> str:
-    lines = [f"# DocuMind conversation — {datetime.now():%Y-%m-%d %H:%M}\n"]
+    lines = [f"# DocMind conversation — {datetime.now():%Y-%m-%d %H:%M}\n"]
     for m in st.session_state.messages:
-        who = "**You**" if m["role"] == "user" else "**DocuMind**"
+        who = "**You**" if m["role"] == "user" else "**DocMind**"
         lines.append(f"{who}\n\n{m['content']}\n")
         if m.get("sources"):
             lines.append("_Sources:_")
@@ -293,7 +293,7 @@ def render_upload_card():
 # ---------------- Sidebar ----------------
 
 with st.sidebar:
-    st.markdown('<div class="side-brand">DocuMind</div>', unsafe_allow_html=True)
+    st.markdown('<div class="side-brand">DocMind</div>', unsafe_allow_html=True)
     if RAG_READY:
         st.markdown('<div class="side-status"><span class="dot"></span>Connected</div>', unsafe_allow_html=True)
     else:
@@ -307,7 +307,7 @@ with st.sidebar:
         st.download_button(
             "⬇️  Export conversation",
             data=export_chat_md(),
-            file_name="documind_conversation.md",
+            file_name="docmind_conversation.md",
             mime="text/markdown",
             use_container_width=True,
         )
@@ -323,7 +323,7 @@ st.markdown(
     """
     <div class="hero">
         <div class="logo">D</div>
-        <div class="hero-title">DocuMind</div>
+        <div class="hero-title">DocMind</div>
         <div class="hero-sub">Chat with your documents — grounded answers with cited sources.</div>
     </div>
     """,
